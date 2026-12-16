@@ -382,7 +382,7 @@ function bot(texte, va, service) {
     l.style.fontWeight = "bold";
     l.style.marginTop = "6px";
     l.style.cursor = "pointer";
-    l.onclick = function () { montrer(va); };
+    l.onclick = function () { ouvrir(va); };
     b.appendChild(l);
   }
   if (service) {
@@ -501,6 +501,40 @@ document.head.appendChild(lienManifest);
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(function () {});
     }
+    const NOMS = ["accueil", "menu", "page"];
+const montrerOrigine = montrer;
+let niveau = 0;
+let ignorerPop = false;
+
+montrer = function (id) {
+  const n = NOMS.indexOf(id);
+  montrerOrigine(id);
+  if (n < 0) return;
+  if (n > niveau) {
+    for (let k = niveau + 1; k <= n; k++) history.pushState({ n: k }, "");
+    niveau = n;
+  } else if (n < niveau) {
+    const pas = niveau - n;
+    niveau = n;
+    ignorerPop = true;
+    setTimeout(function () { ignorerPop = false; }, 500);
+    history.go(-pas);
+  }
+};
+
+window.addEventListener("popstate", function () {
+  if (ignorerPop) { ignorerPop = false; return; }
+  const grand = document.getElementById("grand");
+  if (grand.classList.contains("ouvert")) {
+    fermerPhoto();
+    history.pushState({ n: niveau }, "");
+    return;
+  }
+  if (niveau > 0) {
+    niveau = niveau - 1;
+    montrerOrigine(NOMS[niveau]);
+  }
+});
   </script>
 </body>
 </html>
