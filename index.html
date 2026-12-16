@@ -246,7 +246,7 @@ const faq = [
   { mots: ["administration", "recteur", "conseil", "doyen", "gouvernance"], rep: "L’administration est organisée autour du Conseil d’Administration, du Conseil de l’Université, du Comité de Gestion et des organes des facultés.", va: "administration", service: "le Rectorat" },
   { mots: ["mission", "vision", "presentation", "histoire", "universite"], rep: "L’université forme une élite compétente et responsable au service du développement durable.", va: "presentation", service: "le Rectorat" },
   { mots: ["communique", "annonce", "actualite", "nouvelle"], rep: "Les communiqués officiels sont dans la rubrique 📢.", va: "communiques", service: "le Secrétariat général académique" },
-    { mots: ["ou", "adresse", "situe", "localisation", "campus", "tshikama", "plan", "carte", "itineraire"], rep: "L’université est installée au campus de Tshikama, à Mbujimayi. Vous pouvez voir l’emplacement sur la carte du campus.", va: "carte", service: "le secrétariat" },
+  { mots: ["se trouve", "trouve", "situe", "emplacement", "localisation", "adresse", "campus", "tshikama", "plan", "carte", "itineraire"], rep: "L’université est installée au campus de Tshikama, à Mbujimayi. Vous pouvez voir l’emplacement sur la carte du campus.", va: "carte", service: "le secrétariat" },
   { mots: ["tranche", "echelonn", "plusieurs fois", "retard", "delai"], rep: "Les frais d’études se paient par tranches. Consultez la rubrique des frais pour le détail et les dates, et adressez-vous au service des finances en cas de difficulté.", va: "frais", service: "le service des finances" },
   { mots: ["test", "concours", "selection", "pourcentage", "60"], rep: "Un test d’admission est exigé si le diplôme d’État a été obtenu avec moins de 60 %.", va: "admission", service: "le Secrétariat général académique" },
   { mots: ["rembours", "annul", "perdu"], rep: "Les frais d’inscription ne sont pas remboursés aux candidats qui ne remplissent pas les conditions d’admission.", va: "admission", service: "le Secrétariat général académique" },
@@ -378,7 +378,10 @@ function bot(texte, va, service) {
   c.appendChild(b);
   if (va) {
     const l = document.createElement("div");
-    l.textContent = "Ouvrir : " + va;
+        const rub = onglets.find(function (o) { return o[0] === va; });
+    l.textContent = "👉 Ouvrir : " + (rub ? rub[1] : va);
+    l.style.color = "var(--bleu)";
+    l.style.textDecoration = "underline";
     l.style.fontWeight = "bold";
     l.style.marginTop = "6px";
     l.style.cursor = "pointer";
@@ -436,7 +439,13 @@ function demander() {
   descendre();
 
   const n = norm(t);
-          const r = faq.find(f => f.mots.some(m => n.includes(m)));
+          let r = null;
+  let meilleur = 0;
+  faq.forEach(function (f) {
+    let score = 0;
+    f.mots.forEach(function (m) { if (n.includes(m)) score += m.length; });
+    if (score > meilleur) { meilleur = score; r = f; }
+  });
   if (r) {
     botAvecDelai(r.rep, r.va, r.service);
   } else {
