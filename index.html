@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Université de Mbujimayi</title>
-  <link rel="manifest" href="manifest.json">
 <style>
 /* ===== 1. COULEURS : changez-les ici ===== */
 :root{--bleu:#1b4db3;--nuit:#0c1f4d;--or:#d4a017;--fond:#f2f5fb;--texte:#14213d;--gris:#5b6785;--rouge:#b31828}
@@ -246,7 +245,15 @@ const faq = [
   { mots: ["contact", "telephone", "numero", "email", "mail", "joindre", "appeler"], rep: "Vous pouvez appeler le secrétariat ou écrire par email.", va: "contact", service: "le secrétariat" },
   { mots: ["administration", "recteur", "conseil", "doyen", "gouvernance"], rep: "L’administration est organisée autour du Conseil d’Administration, du Conseil de l’Université, du Comité de Gestion et des organes des facultés.", va: "administration", service: "le Rectorat" },
   { mots: ["mission", "vision", "presentation", "histoire", "universite"], rep: "L’université forme une élite compétente et responsable au service du développement durable.", va: "presentation", service: "le Rectorat" },
-  { mots: ["communique", "annonce", "actualite", "nouvelle"], rep: "Les communiqués officiels sont dans la rubrique 📢.", va: "communiques", service: "le Secrétariat général académique" }
+  { mots: ["communique", "annonce", "actualite", "nouvelle"], rep: "Les communiqués officiels sont dans la rubrique 📢.", va: "communiques", service: "le Secrétariat général académique" },
+    { mots: ["ou", "adresse", "situe", "localisation", "campus", "tshikama", "plan", "carte", "itineraire"], rep: "L’université est installée au campus de Tshikama, à Mbujimayi. Vous pouvez voir l’emplacement sur la carte du campus.", va: "carte", service: "le secrétariat" },
+  { mots: ["tranche", "echelonn", "plusieurs fois", "retard", "delai"], rep: "Les frais d’études se paient par tranches. Consultez la rubrique des frais pour le détail et les dates, et adressez-vous au service des finances en cas de difficulté.", va: "frais", service: "le service des finances" },
+  { mots: ["test", "concours", "selection", "pourcentage", "60"], rep: "Un test d’admission est exigé si le diplôme d’État a été obtenu avec moins de 60 %.", va: "admission", service: "le Secrétariat général académique" },
+  { mots: ["rembours", "annul", "perdu"], rep: "Les frais d’inscription ne sont pas remboursés aux candidats qui ne remplissent pas les conditions d’admission.", va: "admission", service: "le Secrétariat général académique" },
+  { mots: ["reclamation", "plainte", "probleme", "erreur", "suggestion"], rep: "Vous pouvez envoyer une réclamation ou un message avec la rubrique « Contact et réclamation ».", va: "formulaire", service: "le secrétariat" },
+  { mots: ["bibliotheque", "livre", "documentation", "internet", "wifi"], rep: "Les frais connexes comprennent la bibliothèque virtuelle. Pour les autres ressources, renseignez-vous auprès du secrétariat.", va: "frais", service: "le secrétariat" },
+  { mots: ["master", "licence", "doctorat", "cycle", "grade"], rep: "L’université propose des études de licence et de master. La liste officielle des filières est en cours de mise à jour.", va: "filieres", service: "le décanat de votre faculté" },
+  { mots: ["bourse", "logement", "stage", "emploi", "cantine"], rep: "Je n’ai pas d’information précise à ce sujet. Merci de contacter le secrétariat.", va: "contact", service: "le secrétariat" }
 ];
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -429,14 +436,13 @@ function demander() {
   descendre();
 
   const n = norm(t);
-      botAvecDelai("Je n'ai pas de réponse exacte. Veuillez contacter le secrétariat au plus tôt.", "contact", "Le secrétariat");
+          const r = faq.find(f => f.mots.some(m => n.includes(m)));
   if (r) {
     botAvecDelai(r.rep, r.va, r.service);
   } else {
-    botAvecDelai(/* VOTRE TEXTE DE SECOURS ICI */);
-  }
+    botAvecDelai("Je n'ai pas de réponse exacte. Veuillez contacter le secrétariat au plus tôt.", "contact", "Le secrétariat");
     }
-
+    }
 /* ===== F. DÉMARRAGE ===== */
 document.getElementById("liste-onglets").innerHTML = onglets.map((o, i) =>
   `<button class="onglet" onclick="ouvrir('${o[0]}')"><span>${i + 1}</span>${o[1]}</button>`).join("");
