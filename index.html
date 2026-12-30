@@ -448,7 +448,7 @@ function demander() {
   });
   if (r) {
     botAvecDelai(r.rep, r.va, r.service);
-  } else ;
+  } else {
   fetch("https://um-assistant.blaisekanda399.workers.dev/",{method:"POST",body:JSON.stringify({question:t})}).then(x=>x.json()).then(d=>bot(d.reponse)).catch(()=>bot("Pas de connexion. Contactez le secrétariat.","contact","Le secrétariat"));
     }
     }
