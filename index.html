@@ -448,8 +448,8 @@ function demander() {
   });
   if (r) {
     botAvecDelai(r.rep, r.va, r.service);
-  } else {
-    botAvecDelai("Je n'ai pas de réponse exacte. Veuillez contacter le secrétariat au plus tôt.", "contact", "Le secrétariat");
+  } else ;
+  fetch("https://um-assistant.blaisekanda399.workers.dev/",{method:"POST",body:JSON.stringify({question:t})}).then(x=>x.json()).then(d=>bot(d.reponse)).catch(()=>bot("Pas de connexion. Contactez le secrétariat.","contact","Le secrétariat"));
     }
     }
 /* ===== F. DÉMARRAGE ===== */
