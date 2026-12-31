@@ -166,7 +166,7 @@ const calendrier = [
   ["2027-03-07", "Fin du premier semestre"],
   ["2027-09-07", "Fin du deuxième semestre"]
 ];
-
+fetch("https://um-assistant.blaisekanda399.workers.dev/").then(x=>x.json()).then(l=>{if(Array.isArray(l))communiques.splice(0,communiques.length,...l)}).catch(()=>{});
 const contacts = {
   tel: ["Secrétariat", "0899454876"],
   email: "recteur@um.ac.cd",
