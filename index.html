@@ -449,7 +449,7 @@ function demander() {
   if (false) {
     botAvecDelai(r.rep, r.va, r.service);
   } else {
-  fetch("https://um-assistant.blaisekanda399.workers.dev/",{method:"POST",body:JSON.stringify({question:t})}).then(x=>x.json()).then(d=>bot(d.reponse)).catch(()=>bot("Pas de connexion. Contactez le secrétariat.","contact","Le secrétariat"));
+    window.H=window.H||[];fetch("https://um-assistant.blaisekanda399.workers.dev/",{method:"POST",body:JSON.stringify({question:t,historique:window.H.slice(-6)})}).then(x=>x.json()).then(d=>{bot(d.reponse);window.H.push({role:"user",parts:[{text:t}]},{role:"model",parts:[{text:d.reponse}]})}).catch(()=>bot("Pas de connexion. Contactez le secrétariat.","contact","Le secrétariat"));
     }
     }
 /* ===== F. DÉMARRAGE ===== */
