@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>UM - Secrétariat</title>
+<style>body{font-family:sans-serif;margin:0 auto;max-width:520px;padding:16px;color:#111;background:#fff}input,textarea,button{box-sizing:border-box;width:100%;font-size:16px;padding:12px;margin:6px 0}button{background:#0b3d91;color:#fff;border:0;border-radius:8px}.c{border:1px solid #ccc;border-radius:8px;padding:10px;margin:10px 0;white-space:pre-wrap}</style></head><body>
+<h2>Espace secrétaire</h2>
+<div id="login"><input id="mdp" type="password" placeholder="Mot de passe"><button onclick="entrer()">Se connecter</button></div>
+<div id="zone" hidden><input id="n" placeholder="Numéro (ex : Communiqué N°09/2027)"><input id="d" placeholder="Date"><textarea id="t" rows="5" placeholder="Texte du communiqué"></textarea><button id="pub" onclick="ajouter()">Publier</button><div id="liste"></div></div>
+<p id="msg"></p>
+<script>
+const URLR="https://um-assistant.blaisekanda399.workers.dev/";
+let mdp="",L=[],edit=-1;
+const $=i=>document.getElementById(i);
+const envoyer=async o=>{const r=await fetch(URLR,{method:"POST",body:JSON.stringify({...o,motdepasse:mdp})});if(!r.ok)throw 0};
+async function entrer(){mdp=$("mdp").value;$("msg").textContent="Connexion…";try{await envoyer({action:"connexion"});const l=await(await fetch(URLR,{cache:"no-store"})).json();L=Array.isArray(l)?l:[{n:"Communiqué N°08/2027",d:"21 janvier 2027",t:"Paiement des frais d’études 2026-2027. Le détail des frais est dans l’onglet Frais académiques. La première tranche est à payer avant la fin de février 2027."}];$("login").hidden=true;$("zone").hidden=false;$("msg").textContent="";voir()}catch(e){$("msg").textContent="Mot de passe incorrect ou pas de connexion."}}
+function voir(){$("liste").textContent="";L.forEach((c,i)=>{const b=document.createElement("div");b.className="c";b.textContent=c.n+"\n"+c.d+"\n"+c.t;[["Modifier",()=>{edit=i;$("n").value=c.n;$("d").value=c.d;$("t").value=c.t;$("pub").textContent="Enregistrer";scrollTo(0,0)}],["Supprimer",e=>{const x=e.target;if(x.textContent!=="Confirmer la suppression"){x.textContent="Confirmer la suppression";return}publier(L.filter((_,k)=>k!==i))}]].forEach(([nom,f])=>{const x=document.createElement("button");x.textContent=nom;x.onclick=f;b.appendChild(x)});$("liste").appendChild(b)})}
+async function publier(nouvelle){$("msg").textContent="Envoi…";try{await envoyer({action:"publier",liste:nouvelle});L=nouvelle;edit=-1;["n","d","t"].forEach(i=>$(i).value="");$("pub").textContent="Publier";$("msg").textContent="C’est publié.";voir()}catch(e){$("msg").textContent="Échec, réessayez."}}
+function ajouter(){const c={n:$("n").value.trim(),d:$("d").value.trim(),t:$("t").value.trim()};if(!c.n||!c.t){$("msg").textContent="Écrivez le numéro et le texte.";return}publier(edit<0?[c,...L]:L.map((x,k)=>k===edit?c:x))}
+</script></body></html>
