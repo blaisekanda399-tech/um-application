@@ -23,3 +23,5 @@ self.addEventListener("fetch", function (e) {
     }).catch(function () { return caches.match(e.request); })
   );
 });
+
+self.addEventListener("push",e=>e.waitUntil(fetch("https://um-assistant.blaisekanda399.workers.dev/",{cache:"no-store"}).then(x=>x.json()).catch(()=>null).then(l=>{const c=l&&l[0];return self.registration.showNotification(c?c.n:"Nouveau communiqué",{body:c?c.t:"Ouvrez l’application UM",tag:"um",renotify:true})})));self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.openWindow("./"))});
