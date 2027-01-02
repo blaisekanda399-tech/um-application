@@ -166,7 +166,7 @@ const calendrier = [
   ["2027-03-07", "Fin du premier semestre"],
   ["2027-09-07", "Fin du deuxième semestre"]
 ];
-fetch("https://um-assistant.blaisekanda399.workers.dev/").then(x=>x.json()).then(l=>{if(Array.isArray(l))communiques.splice(0,communiques.length,...l)}).catch(()=>{});
+const btnC=document.querySelector('[aria-label="Communiqués"]');const cle=c=>c.n+"|"+c.d;const lus=()=>{try{return JSON.parse(localStorage.getItem("um_lus"))||[]}catch(e){return []}};function badge(){const k=communiques.filter(c=>!lus().includes(cle(c))).length;btnC.innerHTML="📢"+(k?'<span style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d00;color:#fff;font:bold 12px/18px sans-serif;text-align:center">'+k+'</span>':"");btnC.style.position="relative"}const charger=()=>fetch("https://um-assistant.blaisekanda399.workers.dev/",{cache:"no-store"}).then(x=>x.json()).then(l=>{if(Array.isArray(l))communiques.splice(0,communiques.length,...l)}).catch(()=>{}).then(badge);const ouvrirBase=ouvrir;ouvrir=function(id){ouvrirBase(id);if(id==="communiques"){try{localStorage.setItem("um_lus",JSON.stringify(communiques.map(cle)))}catch(e){}badge()}};charger();document.addEventListener("visibilitychange",()=>{if(!document.hidden)charger()});
 const contacts = {
   tel: ["Secrétariat", "0899454876"],
   email: "recteur@um.ac.cd",
